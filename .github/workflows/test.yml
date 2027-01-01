@@ -1,11 +1,11 @@
 name: Test
 
 # Runs the tests on an installed i-MSCP server, booted from the CI image that
-# saygoweb/imscp publishes; see that repository's
+# saygoweb/serverplane publishes; see that repository's
 # .github/workflows/plugin-test.yml. Locally, the same runs are
 #
-#   ../imscp/docker/ci/plugin-test.sh --no-install .. imscp-letsencrypt -- 'sh test/run.sh'
-#   ../imscp/docker/ci/plugin-test.sh --setup '<the graphql setup below>' \
+#   ../serverplane/docker/ci/plugin-test.sh --no-install .. imscp-letsencrypt -- 'sh test/run.sh'
+#   ../serverplane/docker/ci/plugin-test.sh --setup '<the graphql setup below>' \
 #       --no-install .. imscp-letsencrypt -- \
 #       'php7.4 /var/www/imscp-plugins/imscp-graphql/vendor/bin/phpunit -c test/graphql/phpunit.xml --do-not-cache-result'
 
@@ -30,7 +30,7 @@ permissions:
 
 jobs:
   test:
-    uses: saygoweb/imscp/.github/workflows/plugin-test.yml@main
+    uses: saygoweb/serverplane/.github/workflows/plugin-test.yml@main
     with:
       # test/run.sh needs no installed plugin: it writes to temporary tables
       # and uses a mock certbot. SGW_DESTRUCTIVE_TESTS is left off: its
@@ -44,7 +44,7 @@ jobs:
     timeout-minutes: 30
 
     env:
-      IMAGE: ghcr.io/saygoweb/imscp-ci:bookworm
+      IMAGE: ghcr.io/saygoweb/serverplane-ci:trixie
       PLUGIN_DIR: plugins/${{ github.event.repository.name }}
 
     steps:
@@ -54,7 +54,7 @@ jobs:
 
       - uses: actions/checkout@v7
         with:
-          repository: saygoweb/imscp
+          repository: saygoweb/serverplane
           path: imscp
           sparse-checkout: docker/ci
 
