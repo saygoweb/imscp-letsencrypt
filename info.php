@@ -21,7 +21,7 @@
 return array(
     'author' => 'Cambell Prince',
     'email' => 'cambell.prince@gmail.com',
-    'version' => '2.2.1',
+    'version' => '2.2.2',
     'require_api' => '1.5.1',
     'date' => '2027-01-01',
     'name' => 'SGW_LetsEncrypt',
